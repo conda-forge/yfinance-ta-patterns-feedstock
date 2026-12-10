@@ -1,5 +1,5 @@
 context:
-  version: "0.3.75"
+  version: "0.3.77"
 
 package:
   name: yfinance-ta-patterns
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/y/yfinance-ta-patterns/yfinance_ta_patterns-${{ version }}.tar.gz
-  sha256: 79a99ba26fbc2fd2a9e7cb1786695c69f021d8bda0e36d2dea74ac735f8bd19f
+  sha256: e6125f8072d0405bec211880fefc0313218876100efa9c7032ab4159e558511a
 
 build:
   number: 0
