@@ -10,9 +10,15 @@ source:
   sha256: e6125f8072d0405bec211880fefc0313218876100efa9c7032ab4159e558511a
 
 build:
-  number: 0
+  number: 1
   noarch: python
-  script: python -m pip install . -vv
+  script:
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check
+  python:
+    entry_points:
+      - yfinance-ta-patterns = yfinance_ta_patterns.cli:main
+      - yftp = yfinance_ta_patterns.cli:main
+      - yfinance-ta-mcp = yfinance_ta_patterns.mcp_server:main_mcp
 
 requirements:
   host:
@@ -40,6 +46,11 @@ tests:
   - script:
       - python -m yfinance_ta_patterns.cli --help
       - python -m yfinance_ta_patterns.mcp_server --help
+      # The console scripts are created from build.python.entry_points; without
+      # them the pip-generated scripts stay in python-scripts/ and are never
+      # installed into bin/.
+      - yfinance-ta-patterns --help
+      - yftp --help
 
 about:
   homepage: https://github.com/eminsk/yfinance-ta-patterns
